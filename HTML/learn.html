@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADULTIFY | Learn Courses</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">
+            <img src="../images/logo.png" alt="Adultify Logo" class="brand-logo">
+            <span class="brand-text">ADULTIFY</span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="learn.html" class="nav-link active">Learn</a>
+            <a href="calculators.html" class="nav-link">Calculators</a>
+            <a href="news.html" class="nav-link">News</a>
+            <a href="about.html" class="nav-link">About Us</a>
+        </div>
+        
+        <div class="auth-buttons">
+            <img src="../images/avatar.png" alt="User Profile" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+        </div>
+    </nav>
+
+    <div class="container learn-page-layout">
+        
+        <aside class="sidebar-nav">
+            <h3 class="sidebar-title">Categories</h3>
+            <ul class="category-list">
+                <li class="active-category">All Courses</li>
+                <li>Finance Basics</li>
+                <li>Banking</li>
+                <li>Investments</li>
+                <li>Stock Market</li>
+                <li>Mutual Funds</li>
+                <li>Taxes</li>
+                <li>Financial Planning</li>
+                <li>Advanced Topics</li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+    
+    <div id="welcome-banner" style="background: linear-gradient(135deg, #3B51E0, #6366F1); color: white; padding: 20px; border-radius: 10px; margin-bottom: 25px; display: block;">
+        <h3 style="margin: 0 0 5px 0;">Login Successful! 🎉</h3>
+        <p id="welcome-msg" style="margin: 0; font-size: 16px;">Welcome back! Ready to grow your financial skills?</p>
+    </div>
+
+    <div class="search-header">
+        <input type="text" placeholder="Search for a topic..." class="search-input">
+        <h2>Explore Courses</h2>
+    </div>
+
+            <div class="course-grid-3x3">
+                
+                <a href="course-details.html" style="text-decoration: none;">
+                    <div class="card category-card">
+                        <div class="icon-box blue-box">📘</div>
+                        <h4>Finance Basics</h4>
+                        <p>6 Lessons</p>
+                    </div>
+                </a>
+                
+                <a href="course-details.html" style="text-decoration: none;">
+                    <div class="card category-card">
+                        <div class="icon-box green-box">🏦</div>
+                        <h4>Banking Basics</h4>
+                        <p>8 Lessons</p>
+                    </div>
+                </a>
+
+                <a href="course-details.html" style="text-decoration: none;">
+                    <div class="card category-card">
+                        <div class="icon-box orange-box">📈</div>
+                        <h4>Investments</h4>
+                        <p>10 Lessons</p>
+                    </div>
+                </a>
+
+                <a href="course-details.html" style="text-decoration: none;">
+                    <div class="card category-card">
+                        <div class="icon-box darkblue-box">📊</div>
+                        <h4>Stock Market</h4>
+                        <p>12 Lessons</p>
+                    </div>
+                </a>
+
+                <a href="course-details.html" style="text-decoration: none;">
+                    <div class="card category-card">
+                        <div class="icon-box teal-box">💰</div>
+                        <h4>Mutual Funds</h4>
+                        <p>6 Lessons</p>
+                    </div>
+                </a>
+
+                <a href="course-details.html" style="text-decoration: none;">
+                    <div class="card category-card">
+                        <div class="icon-box indigo-box">🔄</div>
+                        <h4>SIP & Compounding</h4>
+                        <p>6 Lessons</p>
+                    </div>
+                </a>
+                
+                <a href="course-details.html" style="text-decoration: none;">
+                    <div class="card category-card">
+                        <div class="icon-box amber-box">🧾</div>
+                        <h4>Taxes</h4>
+                        <p>7 Lessons</p>
+                    </div>
+                </a>
+
+                <a href="course-details.html" style="text-decoration: none;">
+                    <div class="card category-card">
+                        <div class="icon-box yellow-box">📋</div>
+                        <h4>Financial Planning</h4>
+                        <p>8 Lessons</p>
+                    </div>
+                </a>
+
+                <a href="course-details.html" style="text-decoration: none;">
+                    <div class="card category-card">
+                        <div class="icon-box coral-box">🛑</div>
+                        <h4>Avoiding Mistakes</h4>
+                        <p>6 Lessons</p>
+                    </div>
+                </a>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+    window.addEventListener('DOMContentLoaded', function() {
+        const banner = document.getElementById('welcome-banner');
+        const msg = document.getElementById('welcome-msg');
+        
+        // Check if user data exists in localStorage
+        const storedUser = JSON.parse(localStorage.getItem('adultifyUser'));
+        
+        if (storedUser && storedUser.name) {
+            
+            msg.textContent = `Welcome back, ${storedUser.name}! Ready to grow your financial skills?`;
+            banner.style.display = 'block';
+        } else {
+            
+            banner.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>

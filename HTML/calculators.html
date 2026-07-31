@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADULTIFY | Financial Calculators</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">
+            <img src="../images/logo.png" alt="Adultify Logo" class="brand-logo">
+            <span class="brand-text">ADULTIFY</span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="learn.html" class="nav-link">Learn</a>
+            <a href="calculators.html" class="nav-link active">Calculators</a>
+            <a href="news.html" class="nav-link">News</a>
+            <a href="about.html" class="nav-link">About Us</a>
+        </div>
+        
+        <div class="auth-buttons">
+            <img src="../images/avatar.png" alt="User Profile" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+        </div>
+    </nav>
+
+    <div class="container calc-page-layout">
+        
+        <aside class="sidebar-nav">
+            <h3 class="sidebar-title">Calculators</h3>
+            <ul class="category-list">
+                <li class="active-category">SIP Calculator</li>
+                <li>Lumpsum Calculator</li>
+                <li>EMI Calculator</li>
+                <li>Compound Interest</li>
+                <li>Retirement Planner</li>
+                <li>Income Tax (Old/New)</li>
+            </ul>
+        </aside>
+
+        <div class="calc-card">
+                <div class="calc-inputs">
+                    
+                    <div class="input-group">
+                        <div class="input-header">
+                            <label>Monthly Investment (₹)</label>
+                            <input type="number" id="sip-amount-input" class="number-input" value="5000">
+                        </div>
+                        <input type="range" id="sip-amount-slider" class="range-slider" min="500" max="100000" step="500" value="5000">
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-header">
+                            <label>Expected Return Rate (p.a %)</label>
+                            <input type="number" id="sip-rate-input" class="number-input" value="12">
+                        </div>
+                        <input type="range" id="sip-rate-slider" class="range-slider" min="1" max="30" step="1" value="12">
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-header">
+                            <label>Time Period (Years)</label>
+                            <input type="number" id="sip-time-input" class="number-input" value="10">
+                        </div>
+                        <input type="range" id="sip-time-slider" class="range-slider" min="1" max="40" step="1" value="10">
+                    </div>
+
+                </div>
+
+                <div class="calc-results">
+                    <h3>Estimated Returns</h3>
+                    
+                    <div class="results-grid">
+                        <div class="result-box">
+                            <span class="result-label">Invested Amount</span>
+                            <strong id="invested-amount" class="result-value">₹ 6,00,000</strong>
+                        </div>
+                        
+                        <div class="result-box">
+                            <span class="result-label">Est. Returns</span>
+                            <strong id="est-returns" class="result-value text-green">₹ 5,61,695</strong>
+                        </div>
+                        
+                        <div class="result-box total-box">
+                            <span class="result-label">Total Value</span>
+                            <strong id="total-value" class="result-value text-blue">₹ 11,61,695</strong>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../JS/script.js"></script>
+</body>
+</html>
