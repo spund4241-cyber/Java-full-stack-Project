@@ -16,7 +16,7 @@ if (signupForm) {
         // Condition 1: Mobile number must be exactly 10 digits
         const mobileRegex = /^[0-9]{10}$/;
         if (!mobileRegex.test(mobile)) {
-            alert('कृपया १० अंकांचा वैध मोबाईल नंबर प्रविष्ट करा.');
+            alert('Please enter valid number (10 digits).');
             return;
         }
 

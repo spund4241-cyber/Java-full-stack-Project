@@ -1,157 +1,360 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ADULTIFY | Learn Courses</title>
-    <link rel="stylesheet" href="../CSS/style.css">
-</head>
-<body>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
 
-    <nav class="navbar">
-        <a href="index.html" class="navbar-brand">
-            <img src="../images/logo.png" alt="Adultify Logo" class="brand-logo">
-            <span class="brand-text">ADULTIFY</span>
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../CSS/style.css" />
+
+    <style>
+      /* Dropdown Position Fix */
+      #myProfileMenu {
+          position: absolute;
+          right: 0;
+          left: auto;
+          display: none;
+          min-width: 200px;
+      }
+      /* Card Layout Fix for Photo Issue */
+      .course-grid-3x3 {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
+      }
+      .course-card {
+          width: 100% !important;
+      }
+      .category-card {
+          width: 100% !important;
+          min-height: 160px;
+      }
+      @media (max-width: 992px) {
+          .course-grid-3x3 {
+              grid-template-columns: repeat(2, 1fr);
+          }
+      }
+      @media (max-width: 576px) {
+          .course-grid-3x3 {
+              grid-template-columns: 1fr;
+          }
+      }
+    </style>
+
+    <!-- Strict Page Lock Script -->
+    <script>
+      if (localStorage.getItem("isLoggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+    </script>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+      <div class="container">
+        <!-- Logo -->
+        <a href="index.html" class="navbar-brand d-flex align-items-center">
+          <img
+            src="../images/logo.png"
+            alt="Adultify Logo"
+            class="brand-logo me-2"
+            width="40"
+            onerror="this.style.display='none'"
+          />
+          <span class="fw-bold text-primary">ADULTIFY</span>
         </a>
-        
-        <div class="nav-links">
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="learn.html" class="nav-link active">Learn</a>
-            <a href="calculators.html" class="nav-link">Calculators</a>
-            <a href="news.html" class="nav-link">News</a>
-            <a href="about.html" class="nav-link">About Us</a>
+
+        <!-- Mobile Toggle -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active fw-bold text-primary" href="learn.html">Learn</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="calculators.html">Calculators</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="news.html">News</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="simulator.html">Simulator</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About Us</a>
+            </li>
+          </ul>
+
+          <!-- User Avatar Dropdown -->
+          <div class="dropdown" style="position: relative">
+            <a
+              href="javascript:void(0);"
+              onclick="toggleMyMenu()"
+              class="d-flex align-items-center text-decoration-none"
+            >
+              <img
+                src="../images/avatar.png"
+                alt="User"
+                class="rounded-circle border border-2 border-primary"
+                width="45"
+                height="45"
+                onerror="this.src='https://ui-avatars.com/api/?name=User&background=3B51E0&color=fff'"
+              />
+            </a>
+
+            <!-- Dropdown Menu -->
+            <ul class="dropdown-menu shadow border-0 mt-2" id="myProfileMenu">
+              <li><h6 class="dropdown-header text-primary fw-bold">My Account</h6></li>
+              <li><a class="dropdown-item" href="#">Profile</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-primary fw-medium" href="admin-dashboard.html">👨‍💼 Admin Panel</a></li>
+              <li><a class="dropdown-item text-danger fw-medium" href="superadmin-dashboard.html">🛡️ Super Admin Panel</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item fw-bold text-danger" onclick="logoutUser()">Log Out</button></li>
+            </ul>
+          </div>
         </div>
-        
-        <div class="auth-buttons">
-            <img src="../images/avatar.png" alt="User Profile" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
-        </div>
+      </div>
     </nav>
 
-    <div class="container learn-page-layout">
-        
-        <aside class="sidebar-nav">
-            <h3 class="sidebar-title">Categories</h3>
-            <ul class="category-list">
-                <li class="active-category">All Courses</li>
-                <li>Finance Basics</li>
-                <li>Banking</li>
-                <li>Investments</li>
-                <li>Stock Market</li>
-                <li>Mutual Funds</li>
-                <li>Taxes</li>
-                <li>Financial Planning</li>
-                <li>Advanced Topics</li>
-            </ul>
-        </aside>
+    <div class="container learn-page-layout mt-4">
+      <aside class="sidebar-nav">
+        <h3 class="sidebar-title">Categories</h3>
+        <ul class="category-list">
+          <li class="active-category">All Courses</li>
+          <li>Finance Basics</li>
+          <li>Banking</li>
+          <li>Investments</li>
+          <li>Stock Market</li>
+          <li>Mutual Funds</li>
+          <li>Taxes</li>
+          <li>Financial Planning</li>
+          <li>Advanced Topics</li>
+        </ul>
+      </aside>
 
-        <main class="main-content">
-    
-    <div id="welcome-banner" style="background: linear-gradient(135deg, #3B51E0, #6366F1); color: white; padding: 20px; border-radius: 10px; margin-bottom: 25px; display: block;">
-        <h3 style="margin: 0 0 5px 0;">Login Successful! 🎉</h3>
-        <p id="welcome-msg" style="margin: 0; font-size: 16px;">Welcome back! Ready to grow your financial skills?</p>
+      <main class="main-content">
+        <div
+          id="welcome-banner"
+          style="
+            background: linear-gradient(135deg, #3b51e0, #6366f1);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: block;
+          "
+        >
+          <h3 style="margin: 0 0 5px 0">Login Successful! 🎉</h3>
+          <p id="welcome-msg" style="margin: 0; font-size: 16px">
+            Welcome back! Ready to grow your financial skills?
+          </p>
+        </div>
+
+        <div class="search-header mb-4">
+          <input
+            type="text"
+            placeholder="Search for a topic..."
+            class="search-input form-control"
+            id="searchInput"
+            onkeyup="searchCourses()"
+          />
+          <h2 class="mt-3">Explore Courses</h2>
+        </div>
+
+        <div class="course-grid-3x3">
+          <!-- Course 1 -->
+          <div class="course-card">
+            <a href="course-details.html" style="text-decoration: none">
+              <div class="card category-card p-3 shadow-sm border-0 mb-3" style="border-radius: 12px">
+                <div class="icon-box blue-box mb-2 fs-3">📘</div>
+                <h4 class="course-title text-dark fs-5 fw-bold">Finance Basics</h4>
+                <p class="text-muted small mb-0">6 Lessons</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Course 2 -->
+          <div class="course-card">
+            <a href="course-details.html" style="text-decoration: none">
+              <div class="card category-card p-3 shadow-sm border-0 mb-3" style="border-radius: 12px">
+                <div class="icon-box green-box mb-2 fs-3">🏦</div>
+                <h4 class="course-title text-dark fs-5 fw-bold">Banking Basics</h4>
+                <p class="text-muted small mb-0">8 Lessons</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Course 3 -->
+          <div class="course-card">
+            <a href="course-details.html" style="text-decoration: none">
+              <div class="card category-card p-3 shadow-sm border-0 mb-3" style="border-radius: 12px">
+                <div class="icon-box mb-2 fs-3">📈</div>
+                <h4 class="course-title text-dark fs-5 fw-bold">Investments</h4>
+                <p class="text-muted small mb-0">10 Lessons</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Course 4 -->
+          <div class="course-card">
+            <a href="course-details.html" style="text-decoration: none">
+              <div class="card category-card p-3 shadow-sm border-0 mb-3" style="border-radius: 12px">
+                <div class="icon-box mb-2 fs-3">📊</div>
+                <h4 class="course-title text-dark fs-5 fw-bold">Stock Market</h4>
+                <p class="text-muted small mb-0">12 Lessons</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Course 5 -->
+          <div class="course-card">
+            <a href="course-details.html" style="text-decoration: none">
+              <div class="card category-card p-3 shadow-sm border-0 mb-3" style="border-radius: 12px">
+                <div class="icon-box mb-2 fs-3">🪙</div>
+                <h4 class="course-title text-dark fs-5 fw-bold">Mutual Funds</h4>
+                <p class="text-muted small mb-0">6 Lessons</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Course 6 -->
+          <div class="course-card">
+            <a href="course-details.html" style="text-decoration: none">
+              <div class="card category-card p-3 shadow-sm border-0 mb-3" style="border-radius: 12px">
+                <div class="icon-box mb-2 fs-3">🔄</div>
+                <h4 class="course-title text-dark fs-5 fw-bold">SIP & Compounding</h4>
+                <p class="text-muted small mb-0">6 Lessons</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Course 7 -->
+          <div class="course-card">
+            <a href="course-details.html" style="text-decoration: none">
+              <div class="card category-card p-3 shadow-sm border-0 mb-3" style="border-radius: 12px">
+                <div class="icon-box mb-2 fs-3">🧾</div>
+                <h4 class="course-title text-dark fs-5 fw-bold">Taxes</h4>
+                <p class="text-muted small mb-0">7 Lessons</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Course 8 -->
+          <div class="course-card">
+            <a href="course-details.html" style="text-decoration: none">
+              <div class="card category-card p-3 shadow-sm border-0 mb-3" style="border-radius: 12px">
+                <div class="icon-box mb-2 fs-3">💡</div>
+                <h4 class="course-title text-dark fs-5 fw-bold">Financial Planning</h4>
+                <p class="text-muted small mb-0">8 Lessons</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Course 9 -->
+          <div class="course-card">
+            <a href="course-details.html" style="text-decoration: none">
+              <div class="card category-card p-3 shadow-sm border-0 mb-3" style="border-radius: 12px">
+                <div class="icon-box mb-2 fs-3">⚠️</div>
+                <h4 class="course-title text-dark fs-5 fw-bold">Avoiding Mistakes</h4>
+                <p class="text-muted small mb-0">6 Lessons</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </main>
     </div>
 
-    <div class="search-header">
-        <input type="text" placeholder="Search for a topic..." class="search-input">
-        <h2>Explore Courses</h2>
-    </div>
+    <!-- JavaScript Scripts -->
+    <script>
+      window.addEventListener("DOMContentLoaded", function () {
+        const banner = document.getElementById("welcome-banner");
+        const msg = document.getElementById("welcome-msg");
 
-            <div class="course-grid-3x3">
-                
-                <a href="course-details.html" style="text-decoration: none;">
-                    <div class="card category-card">
-                        <div class="icon-box blue-box">📘</div>
-                        <h4>Finance Basics</h4>
-                        <p>6 Lessons</p>
-                    </div>
-                </a>
-                
-                <a href="course-details.html" style="text-decoration: none;">
-                    <div class="card category-card">
-                        <div class="icon-box green-box">🏦</div>
-                        <h4>Banking Basics</h4>
-                        <p>8 Lessons</p>
-                    </div>
-                </a>
+        const storedUser = JSON.parse(localStorage.getItem("adultifyUser"));
 
-                <a href="course-details.html" style="text-decoration: none;">
-                    <div class="card category-card">
-                        <div class="icon-box orange-box">📈</div>
-                        <h4>Investments</h4>
-                        <p>10 Lessons</p>
-                    </div>
-                </a>
+        if (storedUser && storedUser.name) {
+          msg.textContent = `Welcome back, ${storedUser.name}! Ready to grow your financial skills?`;
+          banner.style.display = "block";
+        } else {
+          banner.style.display = "none";
+        }
+      });
+    </script>
 
-                <a href="course-details.html" style="text-decoration: none;">
-                    <div class="card category-card">
-                        <div class="icon-box darkblue-box">📊</div>
-                        <h4>Stock Market</h4>
-                        <p>12 Lessons</p>
-                    </div>
-                </a>
-
-                <a href="course-details.html" style="text-decoration: none;">
-                    <div class="card category-card">
-                        <div class="icon-box teal-box">💰</div>
-                        <h4>Mutual Funds</h4>
-                        <p>6 Lessons</p>
-                    </div>
-                </a>
-
-                <a href="course-details.html" style="text-decoration: none;">
-                    <div class="card category-card">
-                        <div class="icon-box indigo-box">🔄</div>
-                        <h4>SIP & Compounding</h4>
-                        <p>6 Lessons</p>
-                    </div>
-                </a>
-                
-                <a href="course-details.html" style="text-decoration: none;">
-                    <div class="card category-card">
-                        <div class="icon-box amber-box">🧾</div>
-                        <h4>Taxes</h4>
-                        <p>7 Lessons</p>
-                    </div>
-                </a>
-
-                <a href="course-details.html" style="text-decoration: none;">
-                    <div class="card category-card">
-                        <div class="icon-box yellow-box">📋</div>
-                        <h4>Financial Planning</h4>
-                        <p>8 Lessons</p>
-                    </div>
-                </a>
-
-                <a href="course-details.html" style="text-decoration: none;">
-                    <div class="card category-card">
-                        <div class="icon-box coral-box">🛑</div>
-                        <h4>Avoiding Mistakes</h4>
-                        <p>6 Lessons</p>
-                    </div>
-                </a>
-
-            </div>
-        </main>
-    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-    window.addEventListener('DOMContentLoaded', function() {
-        const banner = document.getElementById('welcome-banner');
-        const msg = document.getElementById('welcome-msg');
-        
-        // Check if user data exists in localStorage
-        const storedUser = JSON.parse(localStorage.getItem('adultifyUser'));
-        
-        if (storedUser && storedUser.name) {
-            
-            msg.textContent = `Welcome back, ${storedUser.name}! Ready to grow your financial skills?`;
-            banner.style.display = 'block';
+      // Toggle Profile Menu
+      function toggleMyMenu() {
+        let menu = document.getElementById("myProfileMenu");
+        if (menu.style.display === "none" || menu.style.display === "") {
+          menu.style.display = "block";
         } else {
-            
-            banner.style.display = 'none';
+          menu.style.display = "none";
         }
-    });
-</script>
+      }
 
-</body>
+      // Close dropdown when clicking outside
+      window.onclick = function(event) {
+          if (!event.target.closest('.dropdown')) {
+              let menu = document.getElementById("myProfileMenu");
+              if (menu && menu.style.display === "block") {
+                  menu.style.display = "none";
+              }
+          }
+      }
+
+      // Logout User
+      function logoutUser() {
+        localStorage.clear();
+        alert("You have been successfully logged out!");
+        window.location.href = "login.html";
+      }
+
+      // Search Courses Function
+      function searchCourses() {
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let cards = document.getElementsByClassName("course-card");
+
+        for (let i = 0; i < cards.length; i++) {
+          let title = cards[i].querySelector(".course-title").innerText.toLowerCase();
+          if (title.includes(input)) {
+            cards[i].style.display = "";
+          } else {
+            cards[i].style.display = "none";
+          }
+        }
+      }
+    </script>
+  </body>
 </html>

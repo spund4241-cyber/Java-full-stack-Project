@@ -3,99 +3,287 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ADULTIFY | Financial Calculators</title>
-    <link rel="stylesheet" href="../CSS/style.css">
+    <title>Financial Calculators - Adultify</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: #4e54c8 !important;
+        }
+        .calc-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 35px;
+            margin-bottom: 30px;
+        }
+        .form-control {
+            border-radius: 12px;
+            padding: 12px 15px;
+            border: 2px solid #e1e8ed;
+        }
+        .form-control:focus {
+            border-color: #4e54c8;
+            box-shadow: 0 0 10px rgba(78, 84, 200, 0.2);
+        }
+        .btn-custom {
+            background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(78, 84, 200, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-custom:hover {
+            background: linear-gradient(135deg, #3f44b1 0%, #7f84eb 100%);
+            color: white;
+            transform: translateY(-2px);
+        }
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 0;
+            border-left: 5px solid #4e54c8;
+            height: 100%;
+        }
+        .chart-container {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 15px auto 0 auto;
+        }
+        #myProfileMenu {
+            position: absolute;
+            right: 0;
+            left: auto;
+            display: none;
+            min-width: 200px;
+        }
+    </style>
+
+    <!-- Strict Page Lock Script -->
+    <script>
+      if (localStorage.getItem("isLoggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+    </script>
 </head>
 <body>
 
-    <nav class="navbar">
-        <a href="index.html" class="navbar-brand">
-            <img src="../images/logo.png" alt="Adultify Logo" class="brand-logo">
-            <span class="brand-text">ADULTIFY</span>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3 mb-5">
+      <div class="container">
+        <a href="index.html" class="navbar-brand d-flex align-items-center">
+          <img src="../images/logo.png" alt="Logo" width="35" class="me-2" onerror="this.style.display='none'">
+          ADULTIFY
         </a>
         
-        <div class="nav-links">
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="learn.html" class="nav-link">Learn</a>
-            <a href="calculators.html" class="nav-link active">Calculators</a>
-            <a href="news.html" class="nav-link">News</a>
-            <a href="about.html" class="nav-link">About Us</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="learn.html">Learn</a></li>
+            <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="calculators.html">Calculators</a></li>
+            <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+            <li class="nav-item"><a class="nav-link" href="simulator.html">Simulator</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          </ul>
+
+          <!-- User Avatar Dropdown -->
+          <div class="dropdown" style="position: relative;">
+              <a href="javascript:void(0);" onclick="toggleMyMenu()" class="d-flex align-items-center text-decoration-none">
+                  <img src="../images/avatar.png" alt="User" class="rounded-circle border border-2 border-primary" width="40" height="40" onerror="this.src='https://ui-avatars.com/api/?name=User&background=4e54c8&color=fff'">
+              </a>
+              <ul class="dropdown-menu shadow border-0 mt-2" id="myProfileMenu">
+                  <li><h6 class="dropdown-header text-primary fw-bold">My Account</h6></li>
+                  <li><a class="dropdown-item" href="#">Profile</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item text-primary fw-medium" href="admin-dashboard.html">👨‍💼 Admin Panel</a></li>
+                  <li><a class="dropdown-item text-danger fw-medium" href="superadmin-dashboard.html">🛡️ Super Admin Panel</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><button class="dropdown-item fw-bold text-danger" onclick="logoutUser()">Log Out</button></li>
+              </ul>
+          </div>
         </div>
-        
-        <div class="auth-buttons">
-            <img src="../images/avatar.png" alt="User Profile" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
-        </div>
+      </div>
     </nav>
 
-    <div class="container calc-page-layout">
-        
-        <aside class="sidebar-nav">
-            <h3 class="sidebar-title">Calculators</h3>
-            <ul class="category-list">
-                <li class="active-category">SIP Calculator</li>
-                <li>Lumpsum Calculator</li>
-                <li>EMI Calculator</li>
-                <li>Compound Interest</li>
-                <li>Retirement Planner</li>
-                <li>Income Tax (Old/New)</li>
-            </ul>
-        </aside>
+    <!-- Main Container -->
+    <div class="container mb-5">
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-8 text-center">
+                <h2 class="fw-bold text-dark mb-2">Smart Financial Calculators 🧮</h2>
+                <p class="text-muted">Calculate your mutual fund returns with a live visual graph.</p>
+            </div>
+        </div>
 
-        <div class="calc-card">
-                <div class="calc-inputs">
+        <div class="row justify-content-center">
+            <!-- SIP Calculator Card -->
+            <div class="col-lg-10">
+                <div class="calc-card">
+                    <h4 class="fw-bold text-dark mb-4"><i class="bi bi-graph-up-arrow text-primary me-2"></i> SIP Calculator</h4>
                     
-                    <div class="input-group">
-                        <div class="input-header">
-                            <label>Monthly Investment (₹)</label>
-                            <input type="number" id="sip-amount-input" class="number-input" value="5000">
+                    <div class="row align-items-center">
+                        <!-- Left Side: Form -->
+                        <div class="col-lg-6 mb-4 mb-lg-0">
+                            <form onsubmit="calculateSIP(event)">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold text-secondary">Monthly Investment (₹)</label>
+                                    <input type="number" id="sipAmount" class="form-control" placeholder="e.g. 5000" value="5000" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold text-secondary">Expected Annual Return Rate (%)</label>
+                                    <input type="number" step="0.1" id="sipRate" class="form-control" placeholder="e.g. 12" value="12" required>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold text-secondary">Time Period (Years)</label>
+                                    <input type="number" id="sipYears" class="form-control" placeholder="e.g. 10" value="10" required>
+                                </div>
+
+                                <button type="submit" class="btn btn-custom w-100 py-3">Calculate Returns</button>
+                            </form>
                         </div>
-                        <input type="range" id="sip-amount-slider" class="range-slider" min="500" max="100000" step="500" value="5000">
+
+                        <!-- Right Side: Results & Graph -->
+                        <div class="col-lg-6">
+                            <div id="sipResultBox" class="result-box">
+                                <h5 class="fw-bold text-dark mb-3">Investment Summary</h5>
+                                <p class="mb-2 text-secondary">Invested Amount: <strong id="sipInvested" class="text-dark">₹0</strong></p>
+                                <p class="mb-2 text-secondary">Estimated Returns: <strong id="sipReturns" class="text-success">₹0</strong></p>
+                                <p class="mb-3 text-secondary">Total Value: <strong id="sipTotal" class="text-primary fs-5">₹0</strong></p>
+                                
+                                <!-- Canvas Graph -->
+                                <div class="chart-container">
+                                    <canvas id="sipChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="input-group">
-                        <div class="input-header">
-                            <label>Expected Return Rate (p.a %)</label>
-                            <input type="number" id="sip-rate-input" class="number-input" value="12">
-                        </div>
-                        <input type="range" id="sip-rate-slider" class="range-slider" min="1" max="30" step="1" value="12">
-                    </div>
-
-                    <div class="input-group">
-                        <div class="input-header">
-                            <label>Time Period (Years)</label>
-                            <input type="number" id="sip-time-input" class="number-input" value="10">
-                        </div>
-                        <input type="range" id="sip-time-slider" class="range-slider" min="1" max="40" step="1" value="10">
-                    </div>
-
-                </div>
-
-                <div class="calc-results">
-                    <h3>Estimated Returns</h3>
-                    
-                    <div class="results-grid">
-                        <div class="result-box">
-                            <span class="result-label">Invested Amount</span>
-                            <strong id="invested-amount" class="result-value">₹ 6,00,000</strong>
-                        </div>
-                        
-                        <div class="result-box">
-                            <span class="result-label">Est. Returns</span>
-                            <strong id="est-returns" class="result-value text-green">₹ 5,61,695</strong>
-                        </div>
-                        
-                        <div class="result-box total-box">
-                            <span class="result-label">Total Value</span>
-                            <strong id="total-value" class="result-value text-blue">₹ 11,61,695</strong>
-                        </div>
-                    </div>
-                    
                 </div>
             </div>
-
-        </main>
+        </div>
     </div>
 
-    <script src="../JS/script.js"></script>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let myChart = null;
+
+        window.onload = function() {
+            calculateSIPInitial();
+        };
+
+        function calculateSIPInitial() {
+            let p = 5000;
+            let annualRate = 12;
+            let years = 10;
+            processSIPCalculation(p, annualRate, years);
+        }
+
+        function calculateSIP(event) {
+            event.preventDefault();
+            let p = parseFloat(document.getElementById("sipAmount").value);
+            let annualRate = parseFloat(document.getElementById("sipRate").value);
+            let years = parseFloat(document.getElementById("sipYears").value);
+            processSIPCalculation(p, annualRate, years);
+        }
+
+        function processSIPCalculation(p, annualRate, years) {
+            let i = annualRate / 12 / 100;
+            let n = years * 12;
+
+            let totalValue = p * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+            let investedAmount = p * n;
+            let estimatedReturns = totalValue - investedAmount;
+
+            document.getElementById("sipInvested").innerText = "₹ " + Math.round(investedAmount).toLocaleString('en-IN');
+            document.getElementById("sipReturns").innerText = "₹ " + Math.round(estimatedReturns).toLocaleString('en-IN');
+            document.getElementById("sipTotal").innerText = "₹ " + Math.round(totalValue).toLocaleString('en-IN');
+
+            let ctx = document.getElementById('sipChart').getContext('2d');
+            
+            if (myChart) {
+                myChart.destroy();
+            }
+
+            myChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Invested', 'Returns'],
+                    datasets: [{
+                        data: [investedAmount, estimatedReturns],
+                        backgroundColor: ['#4e54c8', '#28a745'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: 'Poppins',
+                                    size: 11
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function toggleMyMenu() {
+            let menu = document.getElementById("myProfileMenu");
+            if (menu.style.display === "none" || menu.style.display === "") {
+                menu.style.display = "block";
+            } else {
+                menu.style.display = "none";
+            }
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.closest('.dropdown')) {
+                let menu = document.getElementById("myProfileMenu");
+                if (menu && menu.style.display === "block") {
+                    menu.style.display = "none";
+                }
+            }
+        }
+
+        function logoutUser() {
+            localStorage.clear();
+            alert("You have been successfully logged out!");
+            window.location.href = "login.html";
+        }
+    </script>
 </body>
 </html>

@@ -3,89 +3,408 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ADULTIFY | Course Lesson</title>
-    <link rel="stylesheet" href="../CSS/style.css">
+    <title>ADULTIFY | Course & Quiz Portal</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: #4e54c8 !important;
+        }
+        .sidebar-card {
+            background: #ffffff;
+            border-radius: 15px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            padding: 20px;
+        }
+        .course-link {
+            display: block;
+            padding: 12px 15px;
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .course-link:hover, .course-link.active {
+            background-color: #eff6ff;
+            color: #2563eb;
+            font-weight: 600;
+            transform: translateX(4px);
+        }
+        .main-content-card {
+            background: #ffffff;
+            border-radius: 15px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            padding: 30px;
+        }
+        .lesson-banner {
+            border-radius: 15px;
+            overflow: hidden;
+            max-height: 320px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        .lesson-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .option-btn {
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 12px 20px;
+            text-align: left;
+            font-weight: 500;
+            color: #333;
+            background: white;
+            transition: all 0.2s ease;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .option-btn:hover {
+            border-color: #4e54c8;
+            background: #f8f9fa;
+        }
+        .option-btn.selected {
+            border-color: #4e54c8;
+            background: rgba(78, 84, 200, 0.1);
+            color: #4e54c8;
+            font-weight: 600;
+        }
+        .btn-custom {
+            background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(78, 84, 200, 0.4);
+        }
+        .btn-custom:hover {
+            background: linear-gradient(135deg, #3f44b1 0%, #7f84eb 100%);
+            color: white;
+        }
+    </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <a href="index.html" class="navbar-brand">
-            <img src="../images/logo.png" alt="Adultify Logo" class="brand-logo">
-            <span class="brand-text">ADULTIFY</span>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3 mb-4">
+      <div class="container-fluid px-4">
+        <a href="index.html" class="navbar-brand d-flex align-items-center">
+          <img src="../images/logo.png" alt="Logo" width="35" class="me-2" onerror="this.style.display='none'">
+          ADULTIFY
         </a>
-        <div class="nav-links">
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="learn.html" class="nav-link active">Learn</a>
-            <a href="calculators.html" class="nav-link">Calculators</a>
-            <a href="news.html" class="nav-link">News</a>
-            <a href="about.html" class="nav-link">About Us</a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="learn.html">Learn</a></li>
+            <li class="nav-item"><a class="nav-link" href="calculators.html">Calculators</a></li>
+            <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+            <li class="nav-item"><a class="nav-link" href="simulator.html">Simulator</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          </ul>
+
+          <!-- User Profile Dropdown -->
+          <div class="dropdown" style="position: relative;">
+              <a href="javascript:void(0);" onclick="toggleMyMenu()" class="d-flex align-items-center text-decoration-none">
+                  <img src="../images/avatar.png" alt="User" class="rounded-circle border border-2 border-primary" width="40" height="40" onerror="this.src='https://ui-avatars.com/api/?name=User&background=4e54c8&color=fff'">
+              </a>
+              <ul class="dropdown-menu shadow border-0 mt-2" id="myProfileMenu" style="...">
+    <li><h6 class="dropdown-header text-primary fw-bold">My Account</h6></li>
+    <li><a class="dropdown-item" href="#">Profile</a></li>
+    
+    <!-- इथे नवीन लिंक्स ॲड करा -->
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item text-primary fw-medium" href="admin-dashboard.html">👨‍💼 Admin Panel</a></li>
+    <li><a class="dropdown-item text-danger fw-medium" href="superadmin-dashboard.html">🛡️ Super Admin Panel</a></li>
+    
+    <li><hr class="dropdown-divider"></li>
+    <li><button class="dropdown-item fw-bold text-danger" onclick="logoutUser()">Log Out</button></li>
+</ul>
+          </div>
         </div>
-        <div class="auth-buttons">
-            <img src="../images/avatar.png" alt="User Profile" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
-        </div>
+      </div>
     </nav>
 
-    <div class="lesson-header-bar container">
-        <div class="breadcrumbs">
-            <span>Learn</span> > <span>Investments</span> > <strong>Investment Basics</strong>
+    <!-- Main Container -->
+    <div class="container-fluid px-4 mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <small class="text-muted fw-medium">Learn > <span id="categoryName">Finance</span> > <span id="breadcrumbTitle">Module Content</span></small>
+            <a href="learn.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3">← Back to Courses</a>
         </div>
-        <div class="progress-widget">
-            <span class="progress-text">Progress 16%</span>
-            <div class="progress-bar-container">
-                <div class="progress-fill" style="width: 16%;"></div>
-            </div>
-        </div>
-    </div>
 
-    <div class="container lesson-layout">
-        
-        <aside class="lesson-sidebar">
-            <h4 class="sidebar-heading">Course Content</h4>
-            <ul class="chapter-list">
-                <li class="active-chapter">1. Introduction</li>
-                <li>2. Why Invest?</li>
-                <li>3. Types of Investments</li>
-                <li>4. Risk vs Return</li>
-                <li>5. Investment Goals</li>
-                <li>6. Summary</li>
-            </ul>
-            
-            <div class="quiz-banner">
-                <span class="quiz-icon">📝</span>
-                <div class="quiz-info">
-                    <h5>Quiz</h5>
-                    <p>Test your knowledge</p>
+        <div class="row">
+            <!-- Left Sidebar Navigation -->
+            <div class="col-lg-3 mb-4">
+                <div class="sidebar-card">
+                    <h6 class="fw-bold text-dark mb-3">Course Curriculum</h6>
+                    <div class="nav flex-column" id="sidebarMenu">
+                        <!-- Dynamic items will load here -->
+                    </div>
                 </div>
             </div>
-        </aside>
 
-        <main class="lesson-content">
-            <h1>1. Introduction to Investing</h1>
-            
-            <div class="lesson-graphic">
-                <img src="../images/investment.png" alt="Investment Growth" style="max-width: 100%; border-radius: 8px;">
+            <!-- Right Main Content Area -->
+            <div class="col-lg-9">
+                <!-- Lesson View Box -->
+                <div class="main-content-card" id="lessonViewBox">
+                    <!-- Lesson Image Banner -->
+                    <div class="lesson-banner">
+                        <img id="lessonImage" src="" alt="Lesson Image" onerror="this.src='https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1000&q=80'">
+                    </div>
+
+                    <h3 class="fw-bold text-dark mb-2" id="lessonTitle">Loading Lesson...</h3>
+                    <hr class="my-3">
+                    <p class="text-secondary" id="lessonDescription" style="line-height: 1.8; font-size: 1.05rem;">
+                        Please select a lesson from the left menu.
+                    </p>
+                </div>
+
+                <!-- Quiz View Box (Hidden by default) -->
+                <div class="main-content-card" id="quizViewBox" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="fw-bold text-primary mb-0">Course Assessment Quiz 🚀</h3>
+                        <span class="badge bg-primary px-3 py-2 rounded-pill" id="questionCount">Question 1</span>
+                    </div>
+                    
+                    <h5 class="fw-bold text-dark mb-4" id="quizQuestion">Question text goes here...</h5>
+                    
+                    <div id="quizOptionsContainer" class="mb-4">
+                        <!-- Options generated dynamically -->
+                    </div>
+
+                    <button id="nextQuizBtn" class="btn btn-custom w-100" onclick="nextQuizQuestion()" style="display: none;">Next Question</button>
+
+                    <!-- Quiz Result Sub-box -->
+                    <div id="quizResultSubBox" class="text-center py-4" style="display: none;">
+                        <h4 class="fw-bold text-success mb-3">Quiz Completed Successfully! 🎉</h4>
+                        <h5 class="fw-bold text-dark mb-4" id="finalScoreDisplay">Your Score: 0 / 0</h5>
+                        <button class="btn btn-custom px-4" onclick="restartCourseQuiz()">Retake Quiz</button>
+                    </div>
+                </div>
             </div>
-
-            <p class="lesson-text">
-                Investing is the process of putting your money into assets with the expectation of generating returns over time. It helps you beat inflation and achieve your financial goals.
-            </p>
-
-            <div class="takeaways-box">
-                <h4>Key Takeaways</h4>
-                <ul>
-                    <li>Investing helps grow your wealth.</li>
-                    <li>Start early to enjoy compounding.</li>
-                    <li>Different investments have different risks.</li>
-                </ul>
-            </div>
-
-            <div class="lesson-navigation">
-                <button class="outline-btn">Previous</button>
-                <button class="primary-btn">Next Lesson</button>
-            </div>
-        </main>
-
+        </div>
     </div>
 
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // डेटाबेस: प्रत्येक लेकचरसाठी स्वतंत्र मजकूर आणि संबंधित इमेज
+        const courseDatabase = {
+            "finance": {
+                name: "Finance Basics",
+                lessons: [
+                    { 
+                        title: "1. What is Personal Finance?", 
+                        content: "Personal finance is about managing your money, saving, and investing. It covers everything from budgeting your monthly salary to planning for long-term retirement goals without stress.",
+                        image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1000&q=80" 
+                    },
+                    { 
+                        title: "2. Income vs Expenses", 
+                        content: "Understanding the flow of money is vital. Your income is what you earn, and expenses are what you spend. Always ensure your expenses are lower than your income to build a surplus.",
+                        image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80" 
+                    },
+                    { 
+                        title: "3. The 50-30-20 Rule", 
+                        content: "A popular budgeting framework: Allocate 50% of your income to Needs (rent, groceries), 30% to Wants (entertainment, dining out), and 20% to Savings and Investments.",
+                        image: "https://images.unsplash.com/photo-1579621970795-87facc2f976d?auto=format&fit=crop&w=1000&q=80" 
+                    },
+                    { 
+                        title: "4. Emergency Funds", 
+                        content: "An emergency fund acts as a financial cushion. It should ideally cover 3 to 6 months of your essential living expenses to protect you from unexpected job loss or medical emergencies.",
+                        image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80" 
+                    }
+                ],
+                quiz: [
+                    {
+                        question: "What percentage of income is recommended for 'Savings & Investments' in the 50-30-20 rule?",
+                        options: ["50%", "30%", "20%", "10%"],
+                        correct: 2
+                    },
+                    {
+                        question: "An emergency fund should cover how many months of essential expenses?",
+                        options: ["1 month", "3 to 6 months", "12 months", "Not required"],
+                        correct: 1
+                    }
+                ]
+            },
+            "banking": {
+                name: "Banking Basics",
+                lessons: [
+                    { 
+                        title: "1. Types of Bank Accounts", 
+                        content: "Banks offer multiple accounts tailored to user needs, primarily Savings Accounts for individuals, Current Accounts for businesses, and Salary Accounts.",
+                        image: "https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=1000&q=80" 
+                    },
+                    { 
+                        title: "2. Fixed Deposits (FD)", 
+                        content: "A fixed deposit allows you to deposit a lump sum amount for a fixed period at a predetermined interest rate, offering guaranteed returns with zero market risk.",
+                        image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1000&q=80" 
+                    },
+                    { 
+                        title: "3. Understanding CIBIL Score", 
+                        content: "Your CIBIL score is a three-digit numerical summary of your credit history ranging from 300 to 900. A score above 750 helps you get loans approved quickly at lower interest rates.",
+                        image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1000&q=80" 
+                    }
+                ],
+                quiz: [
+                    {
+                        question: "What is the typical range of a CIBIL credit score in India?",
+                        options: ["0 to 100", "300 to 900", "500 to 1000", "1000 to 5000"],
+                        correct: 1
+                    },
+                    {
+                        question: "Do Fixed Deposits (FDs) carry market risk like stock shares?",
+                        options: ["Yes, very high risk", "No, they offer guaranteed returns", "Risk depends on weather", "Only on weekends"],
+                        correct: 1
+                    }
+                ]
+            }
+        };
+
+        // URL तपासून कोर्स ओळखणे
+        const urlParams = new URLSearchParams(window.location.search);
+        const courseKey = urlParams.get('course') || 'finance';
+        const currentCourse = courseDatabase[courseKey] || courseDatabase['finance'];
+
+        document.getElementById("categoryName").innerText = currentCourse.name;
+
+        // Sidebar मध्ये लेक्चर्स आणि क्विझची लिंक लोड करणे
+        function loadSidebar() {
+            let menuHTML = "";
+            currentCourse.lessons.forEach((lesson, index) => {
+                menuHTML += `<a class="course-link ${index === 0 ? 'active' : ''}" onclick="showLesson(${index})"><i class="bi bi-file-text me-2"></i>${lesson.title}</a>`;
+            });
+            menuHTML += `<a class="course-link border border-primary text-primary mt-3 bg-light" onclick="startQuiz()"><i class="bi bi-patch-check-fill me-2"></i><strong>Course Quiz</strong></a>`;
+            
+            document.getElementById("sidebarMenu").innerHTML = menuHTML;
+        }
+
+        // लेकचर दाखवणारे फंक्शन (इमेजबद्ध बदल)
+        function showLesson(index) {
+            document.getElementById("lessonViewBox").style.display = "block";
+            document.getElementById("quizViewBox").style.display = "none";
+
+            let lesson = currentCourse.lessons[index];
+            document.getElementById("lessonTitle").innerText = lesson.title;
+            document.getElementById("breadcrumbTitle").innerText = lesson.title;
+            document.getElementById("lessonDescription").innerText = lesson.content;
+            document.getElementById("lessonImage").src = lesson.image; // प्रत्येक लेकचरनुसार वेगळा फोटो लोड करणे
+
+            let links = document.querySelectorAll('.course-link');
+            links.forEach((l, i) => {
+                if(i === index) l.classList.add('active');
+                else l.classList.remove('active');
+            });
+        }
+
+        // --- क्विझ लॉजिक ---
+        let currentQuizIndex = 0;
+        let userScore = 0;
+        let selectedChoice = null;
+
+        function startQuiz() {
+            document.getElementById("lessonViewBox").style.display = "none";
+            document.getElementById("quizViewBox").style.display = "block";
+            document.getElementById("breadcrumbTitle").innerText = "Course Quiz";
+            
+            currentQuizIndex = 0;
+            userScore = 0;
+            document.getElementById("quizResultSubBox").style.display = "none";
+            document.getElementById("quizQuestion").style.display = "block";
+            document.getElementById("quizOptionsContainer").style.display = "block";
+
+            loadQuizQuestion();
+
+            let links = document.querySelectorAll('.course-link');
+            links.forEach(l => l.classList.remove('active'));
+            links[links.length - 1].classList.add('active');
+        }
+
+        function loadQuizQuestion() {
+            selectedChoice = null;
+            document.getElementById("nextQuizBtn").style.display = "none";
+
+            let qData = currentCourse.quiz[currentQuizIndex];
+            document.getElementById("questionCount").innerText = `Question ${currentQuizIndex + 1} of ${currentCourse.quiz.length}`;
+            document.getElementById("quizQuestion").innerText = qData.question;
+
+            let optHTML = "";
+            qData.options.forEach((opt, idx) => {
+                optHTML += `<button class="option-btn" onclick="selectQuizOption(this, ${idx})">${opt}</button>`;
+            });
+            document.getElementById("quizOptionsContainer").innerHTML = optHTML;
+        }
+
+        function selectQuizOption(btn, idx) {
+            let allOpts = document.querySelectorAll(".option-btn");
+            allOpts.forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            selectedChoice = idx;
+            document.getElementById("nextQuizBtn").style.display = "block";
+        }
+
+        function nextQuizQuestion() {
+            if (selectedChoice === currentCourse.quiz[currentQuizIndex].correct) {
+                userScore++;
+            }
+
+            currentQuizIndex++;
+
+            if (currentQuizIndex < currentCourse.quiz.length) {
+                loadQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById("quizQuestion").style.display = "none";
+            document.getElementById("quizOptionsContainer").style.display = "none";
+            document.getElementById("nextQuizBtn").style.display = "none";
+            
+            document.getElementById("quizResultSubBox").style.display = "block";
+            document.getElementById("finalScoreDisplay").innerText = `Your Score: ${userScore} / ${currentCourse.quiz.length}`;
+        }
+
+        function restartCourseQuiz() {
+            startQuiz();
+        }
+
+        window.onload = function() {
+            loadSidebar();
+            showLesson(0);
+        };
+
+        function toggleMyMenu() {
+            let menu = document.getElementById("myProfileMenu");
+            menu.style.display = (menu.style.display === "block") ? "none" : "block";
+        }
+
+        function logoutUser() {
+            localStorage.clear();
+            alert("You have been successfully logged out!");
+            window.location.href = "login.html";
+        }
+    </script>
 </body>
 </html>

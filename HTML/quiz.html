@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Quiz - Adultify</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .quiz-card {
+            border-radius: 20px;
+            border: none;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        .option-btn {
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 12px 20px;
+            text-align: left;
+            font-weight: 500;
+            color: #333;
+            background: white;
+            transition: all 0.2s ease;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+        .option-btn:hover {
+            border-color: #4e54c8;
+            background: #f8f9fa;
+        }
+        .option-btn.selected {
+            border-color: #4e54c8;
+            background: rgba(78, 84, 200, 0.1);
+            color: #4e54c8;
+            font-weight: 600;
+        }
+        .btn-custom {
+            background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(78, 84, 200, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-custom:hover {
+            background: linear-gradient(135deg, #3f44b1 0%, #7f84eb 100%);
+            transform: translateY(-2px);
+            color: white;
+        }
+        #myProfileMenu {
+            position: absolute;
+            right: 0;
+            left: auto;
+            display: none;
+            min-width: 200px;
+        }
+    </style>
+
+    <!-- Strict Page Lock Script -->
+    <script>
+      if (localStorage.getItem("isLoggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+    </script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3 mb-5">
+      <div class="container">
+        <!-- Logo -->
+        <a href="index.html" class="navbar-brand d-flex align-items-center">
+          <img src="../images/logo.png" alt="Adultify Logo" class="brand-logo me-2" width="40" onerror="this.style.display='none'" />
+          <span class="fw-bold fs-4" style="background: linear-gradient(135deg, #4e54c8, #8f94fb); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">ADULTIFY</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="learn.html">Learn</a></li>
+            <li class="nav-item"><a class="nav-link" href="calculators.html">Calculators</a></li>
+            <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+            <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="quiz.html">Quiz</a></li>
+            <li class="nav-item"><a class="nav-link" href="simulator.html">Simulator</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          </ul>
+
+          <!-- User Avatar Dropdown -->
+          <div class="dropdown" style="position: relative;">
+              <a href="javascript:void(0);" onclick="toggleMyMenu()" class="d-flex align-items-center text-decoration-none">
+                  <img src="../images/avatar.png" alt="User" class="rounded-circle border border-2 border-primary" width="40" height="40" onerror="this.src='https://ui-avatars.com/api/?name=User&background=4e54c8&color=fff'">
+              </a>
+              <ul class="dropdown-menu shadow border-0 mt-2" id="myProfileMenu">
+                  <li><h6 class="dropdown-header text-primary fw-bold">My Account</h6></li>
+                  <li><a class="dropdown-item" href="#">Profile</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item text-primary fw-medium" href="admin-dashboard.html">👨‍💼 Admin Panel</a></li>
+                  <li><a class="dropdown-item text-danger fw-medium" href="superadmin-dashboard.html">🛡️ Super Admin Panel</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><button class="dropdown-item fw-bold text-danger" onclick="logoutUser()">Log Out</button></li>
+              </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content / Quiz Container -->
+    <div class="container mb-5">
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-8 text-center">
+                <h2 class="fw-bold text-dark mb-2">Test Your Financial Literacy</h2>
+                <p class="text-muted">Answer these simple questions to check your knowledge about money management.</p>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+                <div class="card quiz-card p-4 p-md-5">
+                    
+                    <!-- Quiz Box -->
+                    <div id="quizBox">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="badge bg-primary px-3 py-2 rounded-pill" id="questionCount">Question 1 of 4</span>
+                            <span class="text-muted fw-medium" id="scoreTracker">Score: 0</span>
+                        </div>
+
+                        <h4 class="fw-bold text-dark mb-4" id="questionText">Loading question...</h4>
+
+                        <div id="optionsContainer" class="mb-4">
+                            <!-- Options will be loaded dynamically via JS -->
+                        </div>
+
+                        <button id="nextBtn" class="btn btn-custom w-100" onclick="nextQuestion()" style="display: none;">Next Question</button>
+                    </div>
+
+                    <!-- Result Box (Hidden initially) -->
+                    <div id="resultBox" class="text-center py-4" style="display: none;">
+                        <h3 class="fw-bold text-primary mb-3">Quiz Completed! 🎉</h3>
+                        <p class="text-muted mb-4">You have successfully finished the financial literacy test.</p>
+                        <div class="p-3 bg-light rounded-4 mb-4 shadow-sm">
+                            <h4 class="mb-0 fw-bold text-dark" id="finalScoreText">Your Score: 0 / 4</h4>
+                        </div>
+                        <button class="btn btn-custom px-5" onclick="restartQuiz()">Try Again</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Quiz JavaScript -->
+    <script>
+        const quizData = [
+            {
+                question: "What does SIP stand for in mutual funds?",
+                options: [
+                    "Systematic Investment Plan",
+                    "Savings Interest Program",
+                    "Stock Income Portfolio",
+                    "Safe Investment Procedure"
+                ],
+                correct: 0
+            },
+            {
+                question: "Which of the following is considered a safe investment option for beginners?",
+                options: [
+                    "Cryptocurrency",
+                    "Public Provident Fund (PPF)",
+                    "Day Trading in Stocks",
+                    "Penny Stocks"
+                ],
+                correct: 1
+            },
+            {
+                question: "What is the primary benefit of compounding?",
+                options: [
+                    "Paying lower taxes immediately",
+                    "Getting fixed returns every single day",
+                    "Earning returns on both your principal and accumulated interest",
+                    "Borrowing money without interest"
+                ],
+                correct: 2
+            },
+            {
+                question: "Why is emergency fund creation important?",
+                options: [
+                    "To buy luxury items during sales",
+                    "To cover unexpected financial shocks like medical emergencies or job loss",
+                    "To invest heavily in risky stocks",
+                    "To pay off credit card bills every week"
+                ],
+                correct: 1
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        function loadQuiz() {
+            selectedOption = null;
+            document.getElementById("nextBtn").style.display = "none";
+            
+            let currentQuiz = quizData[currentQuestionIndex];
+            document.getElementById("questionCount").innerText = `Question ${currentQuestionIndex + 1} of ${quizData.length}`;
+            document.getElementById("scoreTracker").innerText = `Score: ${score}`;
+            document.getElementById("questionText").innerText = currentQuiz.question;
+
+            let optionsHTML = "";
+            currentQuiz.options.forEach((option, index) => {
+                optionsHTML += `<button class="option-btn" onclick="selectOption(this, ${index})">${option}</button>`;
+            });
+            document.getElementById("optionsContainer").innerHTML = optionsHTML;
+        }
+
+        function selectOption(button, index) {
+            let buttons = document.querySelectorAll(".option-btn");
+            buttons.forEach(btn => btn.classList.remove("selected"));
+            
+            button.classList.add("selected");
+            selectedOption = index;
+            document.getElementById("nextBtn").style.display = "block";
+        }
+
+        function nextQuestion() {
+            if (selectedOption === quizData[currentQuestionIndex].correct) {
+                score++;
+            }
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < quizData.length) {
+                loadQuiz();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById("quizBox").style.display = "none";
+            document.getElementById("resultBox").style.display = "block";
+            document.getElementById("finalScoreText").innerText = `Your Score: ${score} / ${quizData.length}`;
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById("resultBox").style.display = "none";
+            document.getElementById("quizBox").style.display = "block";
+            loadQuiz();
+        }
+
+        // Load quiz on page load
+        window.onload = function() {
+            loadQuiz();
+        };
+
+        // Profile Dropdown Toggle
+        function toggleMyMenu() {
+            let menu = document.getElementById("myProfileMenu");
+            if (menu.style.display === "none" || menu.style.display === "") {
+                menu.style.display = "block";
+            } else {
+                menu.style.display = "none";
+            }
+        }
+
+        // Close dropdown when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.closest('.dropdown')) {
+                let menu = document.getElementById("myProfileMenu");
+                if (menu && menu.style.display === "block") {
+                    menu.style.display = "none";
+                }
+            }
+        }
+
+        // Logout Function
+        function logoutUser() {
+            localStorage.clear();
+            alert("You have been successfully logged out!");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>
